@@ -1,0 +1,67 @@
+# Unity 6.4 — place this file beside Assets/, Packages/ and ProjectSettings/.
+# Keep all source assets and their .meta files, manifest.json and packages-lock.json.
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+/[Pp]rofiling/
+/[Ee]xported[Oo]bj/
+*.log
+*.stackdump
+sysinfo.txt
+mono_crash.*
+
+# IDE and generated solutions
+.vs/
+.vscode/
+.idea/
+.consulo/
+.gradle/
+*.csproj
+*.unityproj
+*.sln
+*.slnx
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.opendb
+*.VC.db
+*.DotSettings.user
+*.csproj.meta
+*.sln.meta
+*.pidb.meta
+
+# Local builds and handoff archives in the project root
+/*.exe
+/*.zip
+/*.unitypackage
+/*.apk
+/*.aab
+/*.app/
+/*_Data/
+/*_BackUpThisFolder_ButDontShipItWithYourGame/
+/*_BurstDebugInformation_DoNotShip/
+
+# Local configuration and signing keys
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+*.pfx
+*.p12
+*.pem
+*.key
+
+# OS metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
