@@ -2,11 +2,11 @@
 
 **Caeloria Studio** · Đồ án Quản lý dự án công nghệ thông tin
 
-Game cờ tướng 2D dành cho hai người chơi trên cùng một máy Windows. Nhóm phát triển bằng Unity 6 và C#. Bản mẫu đầu tiên tập trung vào cách đi Xe ở thế khai cuộc. Nhóm sẽ kiểm tra cả nước đi hợp lệ, nước bị từ chối và thao tác đặt lại ván.
+Trò chơi cờ tướng 2D dành cho hai người chơi trên cùng một máy Windows. Nhóm phát triển bằng **Unity 6.4 (`6000.4.0f1`)** và C#. Bản mẫu đầu tiên tập trung vào cách đi Xe ở thế khai cuộc. Nhóm sẽ kiểm tra cả nước đi hợp lệ, nước bị từ chối và thao tác đặt lại ván.
 
 > **Trạng thái · Đang thiết lập dự án (CCG-73)**
 >
-> Nhánh `main` hiện chỉ có tài liệu. Nhóm chưa đưa dự án Unity, scene khởi động hoặc bản chạy Windows lên nhánh này. Các bước chạy và kiểm thử bên dưới áp dụng khi có mã nguồn.
+> Nhánh `main` hiện có README và `.gitignore`. Mã nguồn Unity được giữ trên máy của nhóm. Bản thiết lập `CCG-73-Unity6-Setup-v0.1.0.zip` có scene trống để kiểm tra môi trường. Bàn cờ, luật đi quân và bản chạy Windows thuộc các bước tiếp theo.
 
 ## Phạm vi bản PvP
 
@@ -19,34 +19,32 @@ Chơi với máy, hoàn tác và lưu ván thuộc phần mở rộng.
 
 ## Mở dự án trên Windows
 
-### 1. Lấy mã nguồn
+### 1. Chuẩn bị đúng phiên bản
 
-Cài Git và Unity Hub. Mở PowerShell tại thư mục muốn lưu mã nguồn rồi chạy các lệnh sau.
+| Thành phần | Cấu hình |
+| --- | --- |
+| Unity Editor | `6000.4.0f1` (Unity 6.4) |
+| Template | Universal 2D · Universal Render Pipeline 17.4.0 · Renderer 2D |
+| Scene đầu tiên | `Assets/Scenes/SampleScene.unity` |
+| Nền tảng | Windows · Hai người dùng chung một máy |
+
+Cài đúng bản Editor qua Unity Hub. Để chạy bản thiết lập, lấy `CCG-73-Unity6-Setup-v0.1.0.zip` từ DEV và giải nén vào một thư mục riêng. Lệnh dưới đây chỉ tải tài liệu và `.gitignore` từ GitHub.
 
 ```powershell
 git clone https://github.com/Machimoe-hoshiyomi/Chineses-Chess-Game.git
-cd Chineses-Chess-Game
-git rev-parse --short HEAD
 ```
 
-Lệnh cuối in mã commit hiện tại. Nếu đã có bản clone, dùng `git pull --ff-only` trên nhánh `main` trước khi lấy mã commit để kiểm thử.
+### 2. Kiểm tra scene khởi động
 
-### 2. Chọn đúng Unity Editor và scene
+1. Trong **Unity Hub → Projects → Add → Add project from disk**, chọn thư mục đã giải nén có đủ `Assets/`, `Packages/` và `ProjectSettings/`.
+2. Đối chiếu `ProjectSettings/ProjectVersion.txt` với bản Editor đã cài. Mở bằng `6000.4.0f1`. Lần đầu có thể cần mạng để Unity tải các gói phụ thuộc.
+3. Đợi Unity biên dịch xong. Trong **Project**, mở **Assets → Scenes → SampleScene**. Kiểm tra **Hierarchy** có **Main Camera** và **Global Light 2D**.
+4. Nhấn **Play**, kiểm tra cửa sổ **Game** và **Console**, rồi nhấn **Play** lần nữa để dừng. Bản thiết lập đạt yêu cầu khi scene chạy, hiển thị nền trống và Console không có lỗi đỏ.
+5. Ghi tên ZIP và phiên bản Editor. Đính kèm ảnh hoặc log thực tế vào **CCG-73**, sau đó chuyển cấu hình cho QA ở **CCG-39**.
 
-Khi nhóm đã đưa dự án lên GitHub, chạy lệnh sau trong thư mục repo để tìm tệp phiên bản và các scene đã được commit.
+## Kế hoạch kiểm tra bản mẫu đầu tiên
 
-```powershell
-git ls-files -- "*ProjectSettings/ProjectVersion.txt" "*.unity"
-```
-
-1. Tìm thư mục chứa đồng thời `Assets/`, `Packages/` và `ProjectSettings/`. Nếu chưa có `ProjectVersion.txt`, kiểm tra lại nhánh và commit được bàn giao.
-2. Đọc giá trị `m_EditorVersion` trong `ProjectSettings/ProjectVersion.txt` và cài đúng bản Unity Editor đó qua Hub.
-3. Trong [Unity Hub](https://docs.unity.com/en-us/hub/project-manage), chọn **Projects → Add → Add project from disk** và trỏ tới thư mục dự án.
-4. Mở dự án, đợi Unity nạp tài nguyên và biên dịch. Trong cửa sổ **Project**, mở tệp `.unity` khởi động được chỉ định cho bản kiểm thử rồi nhấn **Play**.
-
-## Kiểm tra bản mẫu đầu tiên
-
-Dùng cùng một commit cho các bước bên dưới. Nhìn từ phía Đỏ, các cột chạy từ `a` đến `i` từ trái sang phải. Hàng `0` ở phía Đen, hàng `9` ở phía Đỏ. **Đặt lại bàn trước mỗi lần thử nước Xe** để giữ nguyên điều kiện ban đầu.
+Chạy các ca này sau khi có bản mẫu **CCG-74**. Dùng cùng một bản ZIP hoặc commit cho cả đợt kiểm thử. Nhìn từ phía Đỏ, các cột chạy từ `a` đến `i` từ trái sang phải. Hàng `0` ở phía Đen, hàng `9` ở phía Đỏ. **Đặt lại bàn trước mỗi lần thử nước Xe** để giữ nguyên điều kiện ban đầu.
 
 | Ca | Thao tác | Kết quả mong đợi |
 | --- | --- | --- |
@@ -56,9 +54,9 @@ Dùng cùng một commit cho các bước bên dưới. Nhìn từ phía Đỏ, 
 | TC03 · Bị cản | Thử `a9 → a5` qua Tốt Đỏ ở `a6` | Xe không vượt qua Tốt. Vị trí hai quân và lượt Đỏ giữ nguyên. |
 | TC01 · Đặt lại | Đi một nước hợp lệ rồi đặt lại ván | Khôi phục đủ 32 quân ở thế khai cuộc, xóa trạng thái ván trước và trả lượt cho Đỏ. |
 
-**Kiểm thử tự động.** Khi có bộ kiểm thử [Unity Test Framework](https://docs.unity.com/en-us/engine/6000.7/manual/programming-environment/test-framework-introduction/running-tests/workflow-run-test), mở **Window → General → Test Runner**, chọn **EditMode** để kiểm tra dữ liệu và luật, **PlayMode** để kiểm tra tương tác trong scene. Chọn **Run All** cho từng nhóm. Ghi lại số ca đã chạy và các lỗi trong Console.
+**Kiểm thử tự động.** Khi có bộ kiểm thử Unity Test Framework, mở **Window → General → Test Runner**, chọn **EditMode** để kiểm tra dữ liệu và luật, **PlayMode** để kiểm tra tương tác trong scene. Chọn **Run All** cho từng nhóm. Ghi lại số ca đã chạy và các lỗi trong Console.
 
-**Bàn giao cho QA.** Ghi mã commit, phiên bản Editor, đường dẫn scene và kết quả thực tế của từng ca. Đính kèm ảnh hoặc log ở CCG-75. Nếu có lỗi, ghi rõ thế cờ, bên tới lượt và nước đi để người khác có thể tái hiện.
+**Bàn giao cho QA.** Ghi tên và phiên bản ZIP hoặc mã commit, phiên bản Editor, đường dẫn scene và kết quả thực tế của từng ca. Đính kèm ảnh hoặc log ở CCG-75. Nếu có lỗi, ghi rõ thế cờ, bên tới lượt và nước đi để người khác có thể tái hiện.
 
 ## Kiến trúc dự kiến
 
@@ -86,7 +84,7 @@ Lớp luật kiểm tra nước đi trên trạng thái hiện tại. Nếu nư�
 
 ## Phối hợp qua Git và Jira
 
-Đưa `Assets/` cùng các tệp `.meta`, `Packages/` và `ProjectSettings/` vào Git. Trước lần commit Unity đầu tiên, kiểm tra `.gitignore` để loại các thư mục sinh tự động như `Library/`, `Temp/`, `Logs/` và `obj/`.
+Khi nhóm công bố mã nguồn, đặt `.gitignore` ở thư mục gốc dự án. Giữ `Assets/` cùng các tệp `.meta`, `Packages/manifest.json`, `Packages/packages-lock.json` khi Unity đã tạo và `ProjectSettings/`. Kiểm tra `git status` để tránh đưa `Library/`, `Temp/`, `Logs/`, `obj/` và bản build vào kho.
 
 | Mã Jira | Phần bàn giao |
 | --- | --- |
